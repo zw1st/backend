@@ -1,10 +1,10 @@
-package ru.ulstu.is.server.api;
+package ru.ulstu.is.server.api.Dtos;
 
-public class BrandDto {
+public class CategoryDto {
     private String id;
-    private String name;
+    private final String name;
 
-    public BrandDto(String id, String name) {
+    public CategoryDto(String id, String name) {
         this.id = id;
         this.name = name;
     }
@@ -20,5 +20,4 @@ public class BrandDto {
     public String getName() {
         return name;
     }
-
 }

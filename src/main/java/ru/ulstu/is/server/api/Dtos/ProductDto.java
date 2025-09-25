@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api;
+package ru.ulstu.is.server.api.Dtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonProperty.Access;
@@ -31,6 +31,7 @@ public class ProductDto {
         this.brandId = brandId;
         this.inStock = inStock;
     }
+    // далее геттеры и сеттеры
 
     public String getId() {
         return id;
@@ -93,7 +94,7 @@ public class ProductDto {
     }
 
     public void setBrandId(String brandId) {
-        
+
         this.brandId = brandId;
     }
 
@@ -123,7 +124,7 @@ public class ProductDto {
         this.inStock = inStock;
     }
 
-    public boolean getInStock(){
+    public boolean getInStock() {
         return inStock;
     }
 

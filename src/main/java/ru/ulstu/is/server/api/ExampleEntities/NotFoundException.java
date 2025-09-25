@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api;
+package ru.ulstu.is.server.api.ExampleEntities;
 
 public class NotFoundException extends RuntimeException {
     public <T> NotFoundException(Class<T> clazz, String id) {

@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import ru.ulstu.is.server.api.Dtos.BrandDto;
+import ru.ulstu.is.server.api.ExampleEntities.NotFoundException;
 import ru.ulstu.is.server.configuration.Constants;
 
 @RestController

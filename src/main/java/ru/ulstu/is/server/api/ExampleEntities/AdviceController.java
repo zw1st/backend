@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api;
+package ru.ulstu.is.server.api.ExampleEntities;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
