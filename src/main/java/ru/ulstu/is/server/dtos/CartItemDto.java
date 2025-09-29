@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api.Dtos;
+package ru.ulstu.is.server.dtos;
 
 public class CartItemDto {
     private String id;

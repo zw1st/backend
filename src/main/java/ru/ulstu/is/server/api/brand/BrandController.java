@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api;
+package ru.ulstu.is.server.api.brand;
 
 import java.util.List;
 import java.util.UUID;
@@ -14,9 +14,9 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import ru.ulstu.is.server.api.Dtos.BrandDto;
-import ru.ulstu.is.server.api.ExampleEntities.NotFoundException;
 import ru.ulstu.is.server.configuration.Constants;
+import ru.ulstu.is.server.dtos.BrandDto;
+import ru.ulstu.is.server.error.NotFoundException;
 
 @RestController
 @RequestMapping(Constants.API_URL + "/brands")

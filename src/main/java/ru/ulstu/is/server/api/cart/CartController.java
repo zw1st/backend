@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api;
+package ru.ulstu.is.server.api.cart;
 
 import java.util.List;
 import java.util.UUID;
@@ -8,10 +8,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
 
-import ru.ulstu.is.server.api.Dtos.CartItemDto;
-import ru.ulstu.is.server.api.Dtos.ProductDto;
-import ru.ulstu.is.server.api.ExampleEntities.NotFoundException;
+import ru.ulstu.is.server.api.product.ProductController;
 import ru.ulstu.is.server.configuration.Constants;
+import ru.ulstu.is.server.dtos.CartItemDto;
+import ru.ulstu.is.server.dtos.ProductDto;
+import ru.ulstu.is.server.error.NotFoundException;
 
 @RestController
 @RequestMapping(Constants.API_URL + "/cart")

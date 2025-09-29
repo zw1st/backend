@@ -1,13 +1,8 @@
-package ru.ulstu.is.server.api.Dtos;
+package ru.ulstu.is.server.api.brand;
 
-public class BrandDto {
+public class BrandRs {
     private String id;
     private String name;
-
-    public BrandDto(String id, String name) {
-        this.id = id;
-        this.name = name;
-    }
 
     public String getId() {
         return id;
@@ -19,6 +14,10 @@ public class BrandDto {
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
 }

@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api.Dtos;
+package ru.ulstu.is.server.dtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonProperty.Access;

@@ -1,4 +1,4 @@
-package ru.ulstu.is.server.api;
+package ru.ulstu.is.server.api.product;
 
 import java.util.List;
 import java.util.UUID;
@@ -8,9 +8,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
 
-import ru.ulstu.is.server.api.Dtos.ProductDto;
 import ru.ulstu.is.server.api.ExampleEntities.NotFoundException;
+import ru.ulstu.is.server.api.brand.BrandController;
+import ru.ulstu.is.server.api.category.CategoryController;
 import ru.ulstu.is.server.configuration.Constants;
+import ru.ulstu.is.server.dtos.ProductDto;
 
 @RestController
 @RequestMapping(Constants.API_URL + "/products")
@@ -26,7 +28,7 @@ public class ProductController {
         this.brandController = brandController;
         this.categoryController = categoryController;
         products = new ConcurrentLinkedQueue<>(List.of(
-                new ProductDto(generateId(), "зимняя куртка", 6500, "просто крутка",
+                new ProductDto(generateId(), "зимняя куртка зеленая", 6500, "просто крутка",
                         "https://outmaxshop.ru/components/com_jshopping/files/img_products/40688/carhartt-40688-1.jpg",
                         5, categoryController.getByName("одежда и обувь").getId(),
                         // categoryController.getByName("одежда и обувь").getId(),
