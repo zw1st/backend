@@ -77,7 +77,7 @@ public class ProductRq {
         this.brandId = brandId;
     }
 
-    public boolean isInStock() {
+    public boolean getInStock() {
         return inStock;
     }
 

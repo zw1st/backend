@@ -6,8 +6,6 @@ public class ProductEntity extends BaseEntity {
     private String description;
     private String imageUrl;
     private int quantity;
-    // private String categoryId;
-    // private String brandId;
     private CategoryEntity category;
     private BrandEntity brand;
     private boolean inStock;

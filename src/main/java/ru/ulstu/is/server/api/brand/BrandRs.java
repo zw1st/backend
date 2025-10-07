@@ -19,5 +19,4 @@ public class BrandRs {
     public void setName(String name) {
         this.name = name;
     }
-
 }

@@ -1,65 +1,52 @@
 package ru.ulstu.is.server.api.brand;
 
 import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentLinkedQueue;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
 import ru.ulstu.is.server.configuration.Constants;
-import ru.ulstu.is.server.dtos.BrandDto;
-import ru.ulstu.is.server.error.NotFoundException;
+import ru.ulstu.is.server.service.BrandService;
 
 @RestController
-@RequestMapping(Constants.API_URL + "/brands")
+@RequestMapping(Constants.API_URL + BrandController.URL)
 public class BrandController {
-    public static final String URL = "/brand";
-    private final Logger log = LoggerFactory.getLogger(BrandController.class);
-    private final ConcurrentLinkedQueue<BrandDto> brands;
+    public static final String URL = "/brands";
+    private final BrandService brandService;
 
-    public BrandController() {
-        this.brands = new ConcurrentLinkedQueue<>(
-                List.of(new BrandDto(generateId(), "nike"), new BrandDto(generateId(), "samsung"),
-                        new BrandDto(generateId(), "nestle")));
+    public BrandController(BrandService brandService) {
+        this.brandService = brandService;
     }
 
-    @GetMapping
-    public List<BrandDto> getAll() {
-        return brands.stream().toList();
+    @GetMapping()
+    public List<BrandRs> getAll() {
+        return brandService.getAll();
     }
 
     @GetMapping("/{id}")
-    public BrandDto get(@PathVariable String id) {
-        return brands.stream()
-                .filter(brand -> brand.getId().compareTo(id) == 0)
-                .findAny()
-                .orElseThrow(() -> new NotFoundException(BrandDto.class, id));
+    public BrandRs get(@PathVariable String id) {
+        return brandService.get(id);
     }
 
-    @GetMapping("/search")
-    public BrandDto getByName(@RequestParam String name) {
-        return brands.stream()
-                .filter(brand -> brand.getName().compareTo(name) == 0)
-                .findAny()
-                .orElseThrow(() -> new NotFoundException(BrandDto.class, name));
+    @PostMapping()
+    public BrandRs create(@RequestBody @Valid BrandRq entity) {
+        return brandService.create(entity);
     }
 
-    @PostMapping
-    public BrandDto create(@RequestBody BrandDto newBrand) {
-        newBrand.setId(generateId());
-        brands.add(newBrand);
-        return newBrand;
+    @PutMapping("/{id}")
+    public BrandRs update(@PathVariable String id, @RequestBody @Valid BrandRq entity) {
+        return brandService.update(id, entity);
     }
 
-    private String generateId() {
-        return UUID.randomUUID().toString().substring(0, 4); // например
+    @DeleteMapping("/{id}")
+    public BrandRs delete(@PathVariable String id) {
+        return brandService.delete(id);
     }
 }

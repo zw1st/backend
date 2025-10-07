@@ -5,7 +5,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentNavigableMap;
 import java.util.concurrent.ConcurrentSkipListMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 import ru.ulstu.is.server.entities.BaseEntity;
 
@@ -20,6 +19,7 @@ public abstract class MapRepository<E extends BaseEntity> implements CommonRepos
     }
 
     private E create(E entity) {
+
         final String lastId = generateId();
         entity.setId(lastId);
         entities.put(lastId, entity);

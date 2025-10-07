@@ -32,6 +32,7 @@ public class CartController {
     public List<CartItemDto> getCart() {
         log.debug("Get all products from cart");
         return items.stream().toList();
+
     }
 
     @GetMapping("/{id}")

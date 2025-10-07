@@ -1,68 +1,52 @@
 package ru.ulstu.is.server.api.category;
 
 import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentLinkedQueue;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import ru.ulstu.is.server.api.ExampleEntities.NotFoundException;
+import jakarta.validation.Valid;
 import ru.ulstu.is.server.configuration.Constants;
-import ru.ulstu.is.server.dtos.CategoryDto;
+import ru.ulstu.is.server.service.CategoryService;
 
 @RestController
-@RequestMapping(Constants.API_URL + "/categories")
+@RequestMapping(Constants.API_URL + CategoryController.URL)
 public class CategoryController {
-    public static final String URL = "/category";
-    private final Logger log = LoggerFactory.getLogger(CategoryController.class);
-    private final ConcurrentLinkedQueue<CategoryDto> categories;
+    public static final String URL = "/categories";
+    private final CategoryService categoryService;
 
-    public CategoryController() {
-        this.categories = new ConcurrentLinkedQueue<>(List.of(new CategoryDto(generateId(), "бытовая техника"),
-                new CategoryDto(generateId(), "одежда и обувь"),
-                new CategoryDto(generateId(), "обучение")));
+    public CategoryController(CategoryService categoryService) {
+        this.categoryService = categoryService;
     }
 
-    @GetMapping
-    public List<CategoryDto> getAll() {
-        return categories.stream().toList();
+    @GetMapping()
+    public List<CategoryRs> getAll() {
+        return categoryService.getAll();
     }
 
     @GetMapping("/{id}")
-    public CategoryDto get(@PathVariable String id) {
-        return categories.stream()
-                .filter(category -> category.getId().compareTo(id) == 0)
-                .findAny()
-                .orElseThrow(() -> new NotFoundException(CategoryDto.class, id));
+    public CategoryRs get(@PathVariable String id) {
+        return categoryService.get(id);
     }
 
-    @GetMapping("/search")
-    public CategoryDto getByName(@RequestParam String name) {
-        return categories.stream()
-                .filter(category -> category.getName().compareTo(name) == 0)
-                .findAny()
-                .orElseThrow(() -> new NotFoundException(CategoryDto.class, name));
+    @PostMapping()
+    public CategoryRs create(@RequestBody @Valid CategoryRq entity) {
+        return categoryService.create(entity);
     }
 
-    @PostMapping
-    public CategoryDto create(@RequestBody CategoryDto newCategory) {
-        if (newCategory == null) {
-            throw new IllegalArgumentException("Category cannot be null");
-        }
-        newCategory.setId(generateId());
-        categories.add(newCategory);
-        return newCategory;
+    @PutMapping("/{id}")
+    public CategoryRs update(@PathVariable String id, @RequestBody @Valid CategoryRq entity) {
+        return categoryService.update(id, entity);
     }
 
-    private String generateId() {
-        return UUID.randomUUID().toString().substring(0, 4); // например
+    @DeleteMapping("/{id}")
+    public CategoryRs delete(@PathVariable String id) {
+        return categoryService.delete(id);
     }
 }
