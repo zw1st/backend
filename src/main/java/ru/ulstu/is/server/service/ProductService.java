@@ -53,6 +53,8 @@ public class ProductService {
                 brandEntity,
                 dto.getInStock());
         entity = productRepository.save(entity);
+
+        brandEntity.addToProducts(entity); // добавление в бренд (двунаправленная связь)
         return mapper.toRsDto(entity);
     }
 
@@ -64,7 +66,14 @@ public class ProductService {
         entity.setImageUrl(dto.getImageUrl());
         entity.setQuantity(dto.getQuantity());
         entity.setCategory(categoryService.getEntity(dto.getCategoryId()));
-        entity.setBrand(brandService.getEntity(dto.getBrandId()));
+
+        if (entity.getBrand().getId() != dto.getBrandId()) {
+            final BrandEntity brandEntity = brandService.getEntity(dto.getBrandId());
+            brandEntity.deleteFromProducts(brandEntity); // удалить надо
+
+            brandService.getEntity(dto.getBrandId()).addToProducts(entity); // добавление в бренд (двунаправленная
+                                                                            // связь)
+        }
         entity.setInStock(dto.getInStock());
         entity = productRepository.save(entity);
         return mapper.toRsDto(entity);
