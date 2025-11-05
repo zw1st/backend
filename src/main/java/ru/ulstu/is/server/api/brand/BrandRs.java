@@ -1,22 +1,18 @@
 package ru.ulstu.is.server.api.brand;
 
-public class BrandRs {
-    private String id;
-    private String name;
+import java.util.List;
+import java.util.stream.StreamSupport;
 
-    public String getId() {
-        return id;
+import ru.ulstu.is.server.entities.BrandEntity;
+
+public record BrandRs(String id, String name) {
+    public static BrandRs from(BrandEntity entity) {
+        return new BrandRs(entity.getId(), entity.getName());
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
+    public static List<BrandRs> fromList(Iterable<BrandEntity> entities) {
+        return StreamSupport.stream(entities.spliterator(), false)
+                .map(BrandRs::from)
+                .toList();
     }
 }

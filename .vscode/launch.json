@@ -9,12 +9,13 @@
         },
         {
             "type": "java",
-            "name": "Server",
+            "name": "backend",
             "request": "launch",
             "cwd": "${workspaceFolder}",
             "mainClass": "ru.ulstu.is.server.ServerApplication",
-            "projectName": "lec1",
-            "envFile": "${workspaceFolder}/.env"
+            "projectName": "backend",
+            "envFile": "${workspaceFolder}/.env",
+            "args": "--populate"
         }
     ]
 }

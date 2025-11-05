@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 import ru.ulstu.is.server.configuration.Constants;
+import ru.ulstu.is.server.entities.projections.BrandStatsProjection;
 import ru.ulstu.is.server.service.ProductService;
 
 @RestController
@@ -48,5 +49,10 @@ public class ProductController {
     @DeleteMapping("/{id}")
     public ProductRs delete(@PathVariable String id) {
         return productService.delete(id);
+    }
+
+    @GetMapping("/brandStatistics")
+    public List<BrandStatsProjection> getStatistics() {// @PathVariable String id
+        return productService.getStatistics();
     }
 }

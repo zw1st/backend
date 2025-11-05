@@ -38,6 +38,7 @@ public class BrandEntity extends BaseEntity {
 
     public void addToProducts(ProductEntity productEntity) {
         products.add(productEntity);
+        productEntity.setBrand(this);
     }
 
     public List<ProductEntity> getProducts() {

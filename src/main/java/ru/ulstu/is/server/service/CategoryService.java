@@ -3,54 +3,65 @@ package ru.ulstu.is.server.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import ru.ulstu.is.server.api.category.CategoryRq;
 import ru.ulstu.is.server.api.category.CategoryRs;
 import ru.ulstu.is.server.entities.CategoryEntity;
+import ru.ulstu.is.server.entities.projections.CategoryStatsProjection;
 import ru.ulstu.is.server.error.NotFoundException;
-import ru.ulstu.is.server.mapper.CategoryMapper;
 import ru.ulstu.is.server.repositories.CategoryRepository;
 
 @Service
 public class CategoryService {
     private final CategoryRepository categoryRepository;
-    private final CategoryMapper mapper;
 
-    public CategoryService(CategoryRepository categoryRepository, CategoryMapper categoryMapper) {
+    public CategoryService(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
-        this.mapper = categoryMapper;
     }
 
+    @Transactional(propagation = Propagation.MANDATORY)
     public CategoryEntity getEntity(String id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(CategoryEntity.class, id));
     }
 
+    @Transactional(readOnly = true)
     public List<CategoryRs> getAll() {
-        return mapper.toRsDtoList(categoryRepository.findAll());
+        return CategoryRs.fromList(categoryRepository.findAll());
     }
 
+    @Transactional(readOnly = true)
     public CategoryRs get(String id) {
-        return mapper.toRsDto(getEntity(id));
+        return CategoryRs.from(getEntity(id));
     }
 
+    @Transactional
     public CategoryRs create(CategoryRq dto) {
-        CategoryEntity entity = new CategoryEntity(dto.getName());
+        CategoryEntity entity = new CategoryEntity(dto.name());
         entity = categoryRepository.save(entity);
-        return mapper.toRsDto(entity);
+        return CategoryRs.from(entity);
     }
 
+    @Transactional
     public CategoryRs update(String id, CategoryRq dto) {
         CategoryEntity entity = getEntity(id);
-        entity.setName(dto.getName());
+        entity.setName(dto.name());
         entity = categoryRepository.save(entity);
-        return mapper.toRsDto(entity);
+        return CategoryRs.from(entity);
     }
 
+    @Transactional
     public CategoryRs delete(String id) {
         final CategoryEntity entity = getEntity(id);
         categoryRepository.delete(entity);
-        return mapper.toRsDto(entity);
+        return CategoryRs.from(entity);
 
+    }
+
+    @Transactional(readOnly = true)
+    public List<CategoryStatsProjection> getStatistics() {
+        return categoryRepository.getCategoryStatistics();
     }
 }

@@ -13,13 +13,13 @@ import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import ru.ulstu.is.server.api.category.CategoryRq;
 import ru.ulstu.is.server.api.category.CategoryRs;
+import ru.ulstu.is.server.api.brand.BrandRq;
 import ru.ulstu.is.server.api.brand.BrandRs;
+import ru.ulstu.is.server.api.product.ProductRq;
 import ru.ulstu.is.server.api.product.ProductRs;
 import ru.ulstu.is.server.error.NotFoundException;
-import ru.ulstu.is.server.mapper.BrandMapper;
-import ru.ulstu.is.server.mapper.CategoryMapper;
-import ru.ulstu.is.server.mapper.ProductMapper;
 import ru.ulstu.is.server.service.CategoryService;
 import ru.ulstu.is.server.service.ProductService;
 import ru.ulstu.is.server.service.BrandService;
@@ -38,15 +38,6 @@ public class ProductServiceTests {
     @Autowired
     private BrandService brandService;
 
-    @Autowired
-    private CategoryMapper categoryMapper;
-
-    @Autowired
-    private BrandMapper brandMapper;
-
-    @Autowired
-    private ProductMapper productMapper;
-
     // Фиксированные ID для тестовых данных
     private String testCategoryId;
     private String testBrandId;
@@ -55,11 +46,11 @@ public class ProductServiceTests {
     @BeforeAll
     void oneTimeSetup() {
         // Создаем тестовые категорию и бренд один раз для всех тестов
-        CategoryRs category = categoryService.create(categoryMapper.toRqDto("Электроника"));
-        BrandRs brand = brandService.create(brandMapper.toRqDto("Samsung"));
+        CategoryRs category = categoryService.create(new CategoryRq("Электроника"));
+        BrandRs brand = brandService.create(new BrandRq("Samsung"));
 
-        testCategoryId = category.getId();
-        testBrandId = brand.getId();
+        testCategoryId = category.id();
+        testBrandId = brand.id();
     }
 
     private String generateId() {
@@ -80,25 +71,26 @@ public class ProductServiceTests {
     @Order(2)
     void createProduct_WithValidData_ShouldSuccess() {
         ProductRs product = productService.create(
-                productMapper.toRqDto(
+                new ProductRq(
                         "Samsung Galaxy S23",
                         79990,
                         "Флагманский смартфон c лучшей камерой",
+                        "url",
                         50,
                         testBrandId,
                         testCategoryId,
                         true));
 
-        testProductId = product.getId(); // Сохраняем для следующих тестов
+        testProductId = product.id(); // Сохраняем для следующих тестов
 
-        Assertions.assertNotNull(product.getId());
-        Assertions.assertEquals("Samsung Galaxy S23", product.getName());
-        Assertions.assertEquals(79990, product.getPrice());
-        Assertions.assertEquals("Флагманский смартфон c лучшей камерой", product.getDescription());
-        Assertions.assertEquals(50, product.getQuantity());
-        Assertions.assertTrue(product.isInStock());
-        Assertions.assertNotNull(product.getCategory());
-        Assertions.assertNotNull(product.getBrand());
+        Assertions.assertNotNull(product.id());
+        Assertions.assertEquals("Samsung Galaxy S23", product.name());
+        Assertions.assertEquals(79990, product.price());
+        Assertions.assertEquals("Флагманский смартфон c лучшей камерой", product.description());
+        Assertions.assertEquals(50, product.quantity());
+        Assertions.assertTrue(product.inStock());
+        Assertions.assertNotNull(product.category());
+        Assertions.assertNotNull(product.brand());
     }
 
     // Тест 3: Получение созданного продукта
@@ -107,9 +99,9 @@ public class ProductServiceTests {
     void getExistingProduct_ShouldReturnCorrectData() {
         ProductRs product = productService.get(testProductId);
 
-        Assertions.assertEquals(testProductId, product.getId());
-        Assertions.assertEquals("Samsung Galaxy S23", product.getName());
-        Assertions.assertEquals(79990, product.getPrice());
+        Assertions.assertEquals(testProductId, product.id());
+        Assertions.assertEquals("Samsung Galaxy S23", product.name());
+        Assertions.assertEquals(79990, product.price());
     }
 
     // Тест 4: Обновление продукта
@@ -122,20 +114,21 @@ public class ProductServiceTests {
 
         ProductRs updatedProduct = productService.update(
                 testProductId,
-                productMapper.toRqDto(
+                new ProductRq(
                         newName,
                         newPrice,
                         "Обновленная версия c S-Pen",
+                        "url",
                         newQuantity,
                         testBrandId,
                         testCategoryId,
                         true));
 
-        Assertions.assertEquals(testProductId, updatedProduct.getId());
-        Assertions.assertEquals(newName, updatedProduct.getName());
-        Assertions.assertEquals(newPrice, updatedProduct.getPrice());
-        Assertions.assertEquals(newQuantity, updatedProduct.getQuantity());
-        Assertions.assertEquals("Обновленная версия c S-Pen", updatedProduct.getDescription());
+        Assertions.assertEquals(testProductId, updatedProduct.id());
+        Assertions.assertEquals(newName, updatedProduct.name());
+        Assertions.assertEquals(newPrice, updatedProduct.price());
+        Assertions.assertEquals(newQuantity, updatedProduct.quantity());
+        Assertions.assertEquals("Обновленная версия c S-Pen", updatedProduct.description());
     }
 
     // Тест 6: Создание продукта не в наличии
@@ -143,19 +136,20 @@ public class ProductServiceTests {
     @Order(6)
     void createProduct_OutOfStock_ShouldSuccess() {
         ProductRs product = productService.create(
-                productMapper.toRqDto(
+                new ProductRq(
                         "Samsung Galaxy Z Fold5",
                         159990,
                         "Складной смартфон",
+                        "url",
                         0,
                         testBrandId,
                         testCategoryId,
                         false // не в наличии
                 ));
 
-        Assertions.assertNotNull(product.getId());
-        Assertions.assertEquals(0, product.getQuantity());
-        Assertions.assertFalse(product.isInStock());
+        Assertions.assertNotNull(product.id());
+        Assertions.assertEquals(0, product.quantity());
+        Assertions.assertFalse(product.inStock());
     }
 
     // Тест 7: Получение всех продуктов
@@ -174,16 +168,17 @@ public class ProductServiceTests {
     void deleteProduct_ShouldRemoveFromDatabase() {
         // Сначала создаем продукт для удаления
         ProductRs productToDelete = productService.create(
-                productMapper.toRqDto(
+                new ProductRq(
                         "Временный продукт",
                         1000,
                         "Для теста удаления",
+                        "url",
                         1,
                         testBrandId,
                         testCategoryId,
                         true));
 
-        String productIdToDelete = productToDelete.getId();
+        String productIdToDelete = productToDelete.id();
 
         // Убеждаемся, что продукт существует
         ProductRs beforeDelete = productService.get(productIdToDelete);
@@ -191,7 +186,7 @@ public class ProductServiceTests {
 
         // Удаляем
         ProductRs deletedProduct = productService.delete(productIdToDelete);
-        Assertions.assertEquals(productIdToDelete, deletedProduct.getId());
+        Assertions.assertEquals(productIdToDelete, deletedProduct.id());
 
         // Проверяем, что продукт больше не существует
         Assertions.assertThrows(NotFoundException.class,
@@ -206,10 +201,11 @@ public class ProductServiceTests {
 
         Assertions.assertThrows(NotFoundException.class,
                 () -> productService.create(
-                        productMapper.toRqDto(
+                        new ProductRq(
                                 "Тестовый продукт",
                                 1000,
                                 "Описание",
+                                "url",
                                 1,
                                 testBrandId,
                                 nonExistentCategoryId, // несуществующая категория
@@ -224,10 +220,11 @@ public class ProductServiceTests {
 
         Assertions.assertThrows(NotFoundException.class,
                 () -> productService.create(
-                        productMapper.toRqDto(
+                        new ProductRq(
                                 "Тестовый продукт",
                                 1000,
                                 "Описание",
+                                "url",
                                 1,
                                 nonExistentBrandId, // несуществующий бренд
                                 testCategoryId,
@@ -243,10 +240,11 @@ public class ProductServiceTests {
         Assertions.assertThrows(NotFoundException.class,
                 () -> productService.update(
                         nonExistentId,
-                        productMapper.toRqDto(
+                        new ProductRq(
                                 "Несуществующий",
                                 1000,
                                 "Описание",
+                                "url",
                                 1,
                                 testBrandId,
                                 testCategoryId,

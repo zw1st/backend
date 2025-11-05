@@ -52,6 +52,10 @@ public class ProductEntity extends BaseEntity {
         this.inStock = inStock;
 
     }
+
+    public ProductEntity() {
+        super();
+    }
     // далее геттеры и сеттеры
 
     public String getName() {

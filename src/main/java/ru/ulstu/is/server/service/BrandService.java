@@ -3,54 +3,59 @@ package ru.ulstu.is.server.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import ru.ulstu.is.server.api.brand.BrandRq;
 import ru.ulstu.is.server.api.brand.BrandRs;
 import ru.ulstu.is.server.entities.BrandEntity;
 import ru.ulstu.is.server.error.NotFoundException;
-import ru.ulstu.is.server.mapper.BrandMapper;
 import ru.ulstu.is.server.repositories.BrandRepository;
 
 @Service
 public class BrandService {
     private final BrandRepository repository;
-    private final BrandMapper mapper;
 
-    public BrandService(BrandRepository repository, BrandMapper mapper) {
+    public BrandService(BrandRepository repository) {
         this.repository = repository;
-        this.mapper = mapper;
     }
 
+    @Transactional(propagation = Propagation.MANDATORY)
     public BrandEntity getEntity(String id) {
         return repository.findById(id)
                 .orElseThrow(() -> new NotFoundException(BrandEntity.class, id));
     }
 
+    @Transactional(readOnly = true)
     public List<BrandRs> getAll() {
-        return mapper.toRsDtoList(repository.findAll());
+        return BrandRs.fromList(repository.findAll());
     }
 
+    @Transactional(readOnly = true)
     public BrandRs get(String id) {
         final BrandEntity entity = getEntity(id);
-        return mapper.toRsDto(entity);
+        return BrandRs.from(entity);
     }
 
+    @Transactional
     public BrandRs create(BrandRq dto) {
-        BrandEntity entity = new BrandEntity(dto.getName());
+        BrandEntity entity = new BrandEntity(dto.name());
         entity = repository.save(entity);
-        return mapper.toRsDto(entity);
+        return BrandRs.from(entity);
     }
 
+    @Transactional
     public BrandRs update(String id, BrandRq dto) {
         BrandEntity entity = getEntity(id);
-        entity.setName(dto.getName());
+        entity.setName(dto.name());
         entity = repository.save(entity);
-        return mapper.toRsDto(entity);
+        return BrandRs.from(entity);
     }
 
+    @Transactional
     public BrandRs delete(String id) {
         final BrandEntity entity = getEntity(id);
         repository.delete(entity);
-        return mapper.toRsDto(entity);
+        return BrandRs.from(entity);
     }
 }

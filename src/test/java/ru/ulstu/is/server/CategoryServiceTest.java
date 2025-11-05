@@ -10,9 +10,9 @@ import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import ru.ulstu.is.server.api.category.CategoryRq;
 import ru.ulstu.is.server.api.category.CategoryRs;
 import ru.ulstu.is.server.error.NotFoundException;
-import ru.ulstu.is.server.mapper.CategoryMapper;
 import ru.ulstu.is.server.service.CategoryService;
 
 @SpringBootTest
@@ -20,8 +20,6 @@ import ru.ulstu.is.server.service.CategoryService;
 public class CategoryServiceTest {
     @Autowired
     private CategoryService categoryService;
-    @Autowired
-    private CategoryMapper mapper;
 
     private String generateId() {
         return UUID.randomUUID().toString().substring(0, 4); // например
@@ -35,43 +33,43 @@ public class CategoryServiceTest {
     @Test
     @Order(1)
     void createTest() {
-        categoryService.create(mapper.toRqDto("Товары для дома"));
-        categoryService.create(mapper.toRqDto("Техника"));
-        final CategoryRs dto = categoryService.create(mapper.toRqDto("Обувь"));
-        final String id = dto.getId();
+        categoryService.create(new CategoryRq("Товары для дома"));
+        categoryService.create(new CategoryRq("Техника"));
+        final CategoryRs dto = categoryService.create(new CategoryRq("Обувь"));
+        final String id = dto.id();
 
         Assertions.assertEquals(3, categoryService.getAll().size());
 
         final CategoryRs assertEntity = categoryService.get(id);
-        Assertions.assertEquals(assertEntity.getId(), dto.getId());
-        Assertions.assertEquals(assertEntity.getName(), dto.getName());
+        Assertions.assertEquals(assertEntity.id(), dto.id());
+        Assertions.assertEquals(assertEntity.name(), dto.name());
     }
 
     @Test
     @Order(2)
     void updateTest() {
-        CategoryRs dto = categoryService.create(mapper.toRqDto("Одежда"));
+        CategoryRs dto = categoryService.create(new CategoryRq("Одежда"));
         final String test = "TEST";
-        final String oldName = dto.getName();
-        final String id = dto.getId();
+        final String oldName = dto.name();
+        final String id = dto.id();
 
-        CategoryRs newEntity = categoryService.update(id, mapper.toRqDto(test));
+        CategoryRs newEntity = categoryService.update(id, new CategoryRq(test));
 
         Assertions.assertEquals(4, categoryService.getAll().size());
-        Assertions.assertEquals(test, newEntity.getName());
-        Assertions.assertNotEquals(oldName, newEntity.getName());
+        Assertions.assertEquals(test, newEntity.name());
+        Assertions.assertNotEquals(oldName, newEntity.name());
 
         final CategoryRs cmpEntity = categoryService.get(id);
-        Assertions.assertEquals(newEntity.getId(), cmpEntity.getId());
-        Assertions.assertEquals(newEntity.getName(), cmpEntity.getName());
+        Assertions.assertEquals(newEntity.id(), cmpEntity.id());
+        Assertions.assertEquals(newEntity.name(), cmpEntity.name());
     }
 
     @Test
     @Order(3)
     void deleteTest() {
-        CategoryRs dto = categoryService.create(mapper.toRqDto("Косметика"));
+        CategoryRs dto = categoryService.create(new CategoryRq("Косметика"));
 
-        categoryService.delete(dto.getId());
+        categoryService.delete(dto.id());
         Assertions.assertEquals(4, categoryService.getAll().size());
     }
 }
