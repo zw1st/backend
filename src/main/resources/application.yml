@@ -1,0 +1,13 @@
+spring:
+    main:
+        banner-mode: off
+    application:
+        name: server
+    profiles:
+        active: dev
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        open-in-view: false
+server:
+ port: 8080

@@ -9,11 +9,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import ru.ulstu.is.server.configuration.Constants;
 import ru.ulstu.is.server.entities.projections.BrandStatsProjection;
+import ru.ulstu.is.server.pagable.PageHelper;
+import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.service.ProductService;
 
 @RestController
@@ -27,8 +31,10 @@ public class ProductController {
     }
 
     @GetMapping()
-    public List<ProductRs> getAll() {
-        return productService.getAll();
+    public PageRs<ProductRs> getAll(
+            @RequestParam(defaultValue = "1") @Min(1) int page,
+            @RequestParam(defaultValue = "6") @Min(1) int size) {
+        return productService.getAll(PageHelper.toPageable(page, size));
     }
 
     @GetMapping("/{id}")

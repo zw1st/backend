@@ -34,6 +34,20 @@ ext {
     springdocVersion = "2.8.11"
     h2Version = "2.4.240"
     mockitoVersion = "5.19.0"
+    postgresVersion = "42.7.4"
+
+    springProfiles = []
+    if (project.hasProperty("front")) {
+    springProfiles.add("front")
+    }
+    if (project.hasProperty("prod")) {
+    springProfiles.add("prod")
+    } 
+    else {
+        springProfiles.add("dev")
+    }
+    currentProfiles = springProfiles.join(",")
+    logger.quiet("Current profiles are: " + currentProfiles)
 }
 
 configurations {
@@ -44,9 +58,14 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.springframework.boot:spring-boot-starter-validation"
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
-
     implementation "org.springframework.boot:spring-boot-starter-data-jpa"
-	implementation "com.h2database:h2:${h2Version}"
+	
+    if (springProfiles.contains("prod")) {
+        runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+    } else {
+        runtimeOnly "com.h2database:h2:${h2Version}"
+        runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+    }
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
@@ -61,4 +80,29 @@ tasks.named("test") {
     useJUnitPlatform()
     jvmArgs += "-Xshare:off"
     jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
+}
+//
+ext{
+    springProfiles = []
+    if (project.hasProperty("front")) {
+    springProfiles.add("front")
+    }
+    if (project.hasProperty("prod")) {
+    springProfiles.add("prod")
+    } 
+    else {
+        springProfiles.add("dev")
+    }
+    currentProfiles = springProfiles.join(",")
+    logger.quiet("Current profiles are: " + currentProfiles)
+}
+
+dependencies {
+    if (springProfiles.contains("prod")) {
+    runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+    } 
+    else {
+    runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+    runtimeOnly "com.h2database:h2:${h2Version}"
+    }
 }

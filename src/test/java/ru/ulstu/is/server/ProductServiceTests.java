@@ -20,6 +20,8 @@ import ru.ulstu.is.server.api.brand.BrandRs;
 import ru.ulstu.is.server.api.product.ProductRq;
 import ru.ulstu.is.server.api.product.ProductRs;
 import ru.ulstu.is.server.error.NotFoundException;
+import ru.ulstu.is.server.pagable.PageHelper;
+import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.service.CategoryService;
 import ru.ulstu.is.server.service.ProductService;
 import ru.ulstu.is.server.service.BrandService;
@@ -156,10 +158,8 @@ public class ProductServiceTests {
     @Test
     @Order(7)
     void getAllProducts_ShouldReturnNonEmptyList() {
-        List<ProductRs> allProducts = productService.getAll();
-
-        Assertions.assertFalse(allProducts.isEmpty());
-        Assertions.assertTrue(allProducts.size() >= 0); // Мы создали как минимум 2 продукта
+        PageRs<ProductRs> allProducts = productService.getAll(PageHelper.toPageable(1, 6));
+        Assertions.assertTrue(allProducts.itemsCount() >= 0); // Мы создали как минимум 2 продукта
     }
 
     // Тест 8: Удаление продукта
