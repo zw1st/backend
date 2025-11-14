@@ -81,7 +81,7 @@ public class ProductService {
                                                                          // связь)
             // entity.setBrand(brandEntity); <-- это уже есть в методе addToProducts
         }
-        entity.setInStock(dto.inStock());
+        entity.setInStock();
         entity = productRepository.save(entity);
         return ProductRs.from(entity);
     }

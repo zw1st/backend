@@ -9,6 +9,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import ru.ulstu.is.server.api.brand.BrandRq;
+import ru.ulstu.is.server.api.cart.CartController;
 import ru.ulstu.is.server.api.category.CategoryRq;
 import ru.ulstu.is.server.api.product.ProductRq;
 import ru.ulstu.is.server.service.BrandService;
@@ -22,12 +23,14 @@ public class ServerApplication implements CommandLineRunner {
     private final BrandService brandService;
     private final CategoryService categoryService;
     private final ProductService productService;
+    private final CartController cartController;
 
     public ServerApplication(BrandService brandService, CategoryService categoryService,
-            ProductService productService) {
+            ProductService productService, CartController cartController) {
         this.brandService = brandService;
         this.categoryService = categoryService;
         this.productService = productService;
+        this.cartController = cartController;
     }
 
     private void populateData() {
@@ -44,11 +47,11 @@ public class ServerApplication implements CommandLineRunner {
         log.info("Create default products");
 
         // Для Nike
-        productService.create(new ProductRq("Nike Air Max", 12000, "Running shoes", "/nike-air.jpg", 50,
+        productService.create(new ProductRq("Nike Air Max", 12000, "Running shoes", "", 50,
                 category1.id(), brand1.id(), true));
-        productService.create(new ProductRq("Nike Dunk Low", 9000, "Casual sneakers", "/nike-dunk.jpg", 30,
+        productService.create(new ProductRq("Nike Dunk Low", 9000, "Casual sneakers", "", 30,
                 category1.id(), brand1.id(), true));
-        productService.create(new ProductRq("Nike Jordan 1", 15000, "Basketball shoes", "/jordan1.jpg", 20,
+        productService.create(new ProductRq("Nike Jordan 1", 15000, "Basketball shoes", "", 20,
                 category1.id(), brand1.id(), true));
         productService.create(new ProductRq("Nike Metcon", 11000, "Training shoes", "/metcon.jpg", 15,
                 category1.id(), brand1.id(), false));
@@ -58,18 +61,20 @@ public class ServerApplication implements CommandLineRunner {
                 category2.id(), brand2.id(), true));
         productService.create(new ProductRq("Adidas Stan Smith", 7000, "Classic white", "/stansmith.jpg", 25,
                 category2.id(), brand2.id(), true));
-        productService.create(new ProductRq("Adidas NMD", 10000, "Streetwear style", "/nmd.jpg", 10, category2.id(),
+        productService.create(new ProductRq("Adidas NMD", 10000, "Streetwear style", "", 10, category2.id(),
                 brand2.id(), true));
-        productService.create(new ProductRq("Adidas Predator", 16000, "Football boots", "/predator.jpg", 5,
+        productService.create(new ProductRq("Adidas Predator", 16000, "Football boots", "", 5,
                 category2.id(), brand2.id(), false));
 
         // Для New Balance
-        productService.create(new ProductRq("New Balance 574", 8000, "Heritage sneaker", "/nb574.jpg", 35,
+        productService.create(new ProductRq("New Balance 574", 8000, "Heritage sneaker", "", 35,
                 category3.id(), brand3.id(), true));
-        productService.create(new ProductRq("New Balance 990", 18000, "Made in USA", "/nb990.jpg", 12,
+        productService.create(new ProductRq("New Balance 990", 18000, "Made in USA", "", 12,
                 category3.id(), brand3.id(), true));
         productService.create(new ProductRq("New Balance Fresh Foam", 11000, "Trail running", "/freshfoam.jpg", 8,
                 category3.id(), brand3.id(), true));
+
+        cartController.create("main-cart");
     }
 
     public static void main(String[] args) {

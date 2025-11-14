@@ -123,8 +123,11 @@ public class ProductEntity extends BaseEntity {
         return inStock;
     }
 
-    public void setInStock(boolean inStock) {
-        this.inStock = inStock;
+    public void setInStock() {
+        if (quantity <= 0)
+            inStock = false;
+        else if (quantity > 0)
+            inStock = true;
     }
 
     public boolean getInStock() {

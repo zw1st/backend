@@ -6,6 +6,7 @@ import java.util.stream.StreamSupport;
 import ru.ulstu.is.server.entities.BrandEntity;
 
 public record BrandRs(String id, String name) {
+
     public static BrandRs from(BrandEntity entity) {
         return new BrandRs(entity.getId(), entity.getName());
     }

@@ -1,7 +1,6 @@
 package ru.ulstu.is.server;
 
 import java.util.UUID;
-import java.util.List;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
