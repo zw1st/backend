@@ -79,8 +79,7 @@ public class ProductServiceTests {
                         "url",
                         50,
                         testBrandId,
-                        testCategoryId,
-                        true));
+                        testCategoryId));
 
         testProductId = product.id(); // Сохраняем для следующих тестов
 
@@ -122,8 +121,7 @@ public class ProductServiceTests {
                         "url",
                         newQuantity,
                         testBrandId,
-                        testCategoryId,
-                        true));
+                        testCategoryId));
 
         Assertions.assertEquals(testProductId, updatedProduct.id());
         Assertions.assertEquals(newName, updatedProduct.name());
@@ -144,9 +142,7 @@ public class ProductServiceTests {
                         "url",
                         0,
                         testBrandId,
-                        testCategoryId,
-                        false // не в наличии
-                ));
+                        testCategoryId));
 
         Assertions.assertNotNull(product.id());
         Assertions.assertEquals(0, product.quantity());
@@ -174,8 +170,7 @@ public class ProductServiceTests {
                         "url",
                         1,
                         testBrandId,
-                        testCategoryId,
-                        true));
+                        testCategoryId));
 
         String productIdToDelete = productToDelete.id();
 
@@ -207,8 +202,7 @@ public class ProductServiceTests {
                                 "url",
                                 1,
                                 testBrandId,
-                                nonExistentCategoryId, // несуществующая категория
-                                true)));
+                                nonExistentCategoryId)));
     }
 
     // Тест 10: Попытка создания продукта с несуществующим брендом
@@ -226,8 +220,7 @@ public class ProductServiceTests {
                                 "url",
                                 1,
                                 nonExistentBrandId, // несуществующий бренд
-                                testCategoryId,
-                                true)));
+                                testCategoryId)));
     }
 
     // Тест 11: Обновление несуществующего продукта
@@ -246,7 +239,6 @@ public class ProductServiceTests {
                                 "url",
                                 1,
                                 testBrandId,
-                                testCategoryId,
-                                true)));
+                                testCategoryId)));
     }
 }

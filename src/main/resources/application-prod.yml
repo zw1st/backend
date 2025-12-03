@@ -1,8 +1,14 @@
+logging:
+    level:
+        ru:
+            ulstu:
+                is:
+                    server: INFO
 spring:
     datasource:
-        url: jdbc:postgresql://127.0.0.1/is-demo
+        url: jdbc:postgresql://127.0.0.1:5433/is-demo
         username: postgres
-        password: postgres
+        password: postgres21
         driver-class-name: org.postgresql.Driver
     jpa:
         show-sql: false

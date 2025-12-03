@@ -1,0 +1,38 @@
+databaseChangeLog:
+- changeSet:
+    id: 1763630844243-1
+    author: user (generated)
+    changes:
+    - addColumn:
+        columns:
+        - column:
+            name: imageUrl
+            type: VARCHAR(1000)
+        tableName: products
+- changeSet:
+    id: 1763630844243-2
+    author: user (generated)
+    changes:
+    - addColumn:
+        columns:
+        - column:
+            constraints:
+              nullable: false
+            name: inStock
+            type: BOOLEAN
+        tableName: products
+- changeSet:
+    id: 1763630844243-3
+    author: user (generated)
+    changes:
+    - dropColumn:
+        columnName: IMAGE_URL
+        tableName: PRODUCTS
+- changeSet:
+    id: 1763630844243-4
+    author: user (generated)
+    changes:
+    - dropColumn:
+        columnName: IN_STOCK
+        tableName: PRODUCTS
+

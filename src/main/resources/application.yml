@@ -4,10 +4,14 @@ spring:
     application:
         name: server
     profiles:
-        active: dev
+        active: prod
     jpa:
         hibernate:
             ddl-auto: update
         open-in-view: false
+    liquibase:
+        enabled: true
+        drop-first: false
+        change-log: classpath:db/master.yml
 server:
  port: 8080

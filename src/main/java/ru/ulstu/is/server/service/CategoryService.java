@@ -57,7 +57,6 @@ public class CategoryService {
         final CategoryEntity entity = getEntity(id);
         categoryRepository.delete(entity);
         return CategoryRs.from(entity);
-
     }
 
     @Transactional(readOnly = true)

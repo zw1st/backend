@@ -2,6 +2,9 @@ plugins {
     id "java"
     id "org.springframework.boot" version "3.5.6"
     id "io.spring.dependency-management" version "1.1.7"
+    id "com.github.node-gradle.node" version "7.1.0" apply false
+    id "org.liquibase.gradle" version "2.2.2" apply false
+
 }
 
 group = "ru.ulstu.is"
@@ -35,6 +38,8 @@ ext {
     h2Version = "2.4.240"
     mockitoVersion = "5.19.0"
     postgresVersion = "42.7.4"
+    liquibaseVersion = "4.33.0"
+
 
     springProfiles = []
     if (project.hasProperty("front")) {
@@ -54,11 +59,21 @@ configurations {
      mockitoAgent
 }
 
+if (springProfiles.contains("front")) {
+    apply from: "build.front.gradle"
+}
+if (springProfiles.contains("dev")) {
+    apply from: "build.migrations.gradle"
+}
+
+
 dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.springframework.boot:spring-boot-starter-validation"
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
     implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    runtimeOnly "org.liquibase:liquibase-core:${liquibaseVersion}"
+
 	
     if (springProfiles.contains("prod")) {
         runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
@@ -76,33 +91,32 @@ dependencies {
     }
 }
 
-tasks.named("test") {
+bootRun {
+    def currentArgs = ["--spring.profiles.active=" + currentProfiles]
+    if (project.hasProperty("args")) {
+        currentArgs.addAll(project.args.tokenize())
+    }
+    args currentArgs
+}
+
+test {
     useJUnitPlatform()
     jvmArgs += "-Xshare:off"
     jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
-}
-//
-ext{
-    springProfiles = []
-    if (project.hasProperty("front")) {
-    springProfiles.add("front")
-    }
-    if (project.hasProperty("prod")) {
-    springProfiles.add("prod")
-    } 
-    else {
-        springProfiles.add("dev")
-    }
-    currentProfiles = springProfiles.join(",")
-    logger.quiet("Current profiles are: " + currentProfiles)
+    systemProperty "spring.profiles.active", currentProfiles
 }
 
-dependencies {
-    if (springProfiles.contains("prod")) {
-    runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
-    } 
-    else {
-    runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
-    runtimeOnly "com.h2database:h2:${h2Version}"
+
+task buildReact(type: Exec) {
+    workingDir "../front" 
+    commandLine "npm", "run", "build"
+    onlyIf { project.hasProperty("front") }
+}
+
+processResources {
+    filesMatching("**/application.yml") {
+        filter { line ->
+            line.replace("active: dev", "active: ${currentProfiles}")
+        }
     }
 }

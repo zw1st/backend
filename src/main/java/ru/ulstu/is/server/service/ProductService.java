@@ -57,7 +57,7 @@ public class ProductService {
                 dto.quantity(),
                 categoryEntity,
                 brandEntity,
-                dto.inStock());
+                dto.quantity() > 0);
         entity = productRepository.save(entity);
 
         brandEntity.addToProducts(entity); // добавление в бренд (двунаправленная связь)

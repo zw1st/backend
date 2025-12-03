@@ -13,7 +13,6 @@ public record ProductRq(
         @JsonProperty("image_url") String imageUrl,
         int quantity,
         @NotNull String categoryId,
-        @NotNull String brandId,
-        boolean inStock) {
+        @NotNull String brandId) {
 
 }

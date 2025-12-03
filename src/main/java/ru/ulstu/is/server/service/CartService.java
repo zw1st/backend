@@ -114,4 +114,12 @@ public class CartService {
         CartEntity cart = getEntity(cartId);
         cartItemRepository.deleteAllByCart(cart);
     }
+
+    @Transactional
+    public CartRs safeDelete(String id) {// освобождение товраов перед удалением
+        final CartEntity entity = getEntity(id);
+        clearCart(id);
+        cartRepository.delete(entity);
+        return CartRs.fromCart(entity);
+    }
 }
