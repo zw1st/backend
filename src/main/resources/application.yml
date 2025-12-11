@@ -14,4 +14,7 @@ spring:
         drop-first: false
         change-log: classpath:db/master.yml
 server:
- port: 8080
+    port: 8080
+    servlet:
+        session:
+            tracking-modes: cookie

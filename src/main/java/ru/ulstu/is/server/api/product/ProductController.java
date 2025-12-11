@@ -56,9 +56,4 @@ public class ProductController {
     public ProductRs delete(@PathVariable String id) {
         return productService.delete(id);
     }
-
-    @GetMapping("/brandStatistics")
-    public List<BrandStatsProjection> getStatistics() {// @PathVariable String id
-        return productService.getStatistics();
-    }
 }

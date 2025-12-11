@@ -2,6 +2,7 @@ package ru.ulstu.is.server.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +12,7 @@ import ru.ulstu.is.server.api.category.CategoryRs;
 import ru.ulstu.is.server.entities.CategoryEntity;
 import ru.ulstu.is.server.entities.projections.CategoryStatsProjection;
 import ru.ulstu.is.server.error.NotFoundException;
+import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.repositories.CategoryRepository;
 
 @Service
@@ -28,8 +30,8 @@ public class CategoryService {
     }
 
     @Transactional(readOnly = true)
-    public List<CategoryRs> getAll() {
-        return CategoryRs.fromList(categoryRepository.findAll());
+    public PageRs<CategoryRs> getAll(Pageable pagable) {
+        return PageRs.from(categoryRepository.findAll(pagable), CategoryRs::from);
     }
 
     @Transactional(readOnly = true)

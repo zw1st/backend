@@ -9,10 +9,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import ru.ulstu.is.server.configuration.Constants;
+import ru.ulstu.is.server.entities.projections.BrandStatsProjection;
+import ru.ulstu.is.server.pagable.PageHelper;
+import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.service.BrandService;
 
 @RestController
@@ -26,8 +31,10 @@ public class BrandController {
     }
 
     @GetMapping()
-    public List<BrandRs> getAll() {
-        return brandService.getAll();
+    public PageRs<BrandRs> getAll(
+            @RequestParam(defaultValue = "1") @Min(1) int page,
+            @RequestParam(defaultValue = "6") @Min(1) int size) {
+        return brandService.getAll(PageHelper.toPageable(page, size));
     }
 
     @GetMapping("/{id}")
@@ -48,5 +55,10 @@ public class BrandController {
     @DeleteMapping("/{id}")
     public BrandRs delete(@PathVariable String id) {
         return brandService.delete(id);
+    }
+
+    @GetMapping("/brandStatistics")
+    public List<BrandStatsProjection> getStatistics() {// @PathVariable String id
+        return brandService.getStatistics();
     }
 }

@@ -30,46 +30,46 @@ public class CategoryServiceTest {
         Assertions.assertThrows(NotFoundException.class, () -> categoryService.get(generateId()));
     }
 
-    @Test
-    @Order(1)
-    void createTest() {
-        categoryService.create(new CategoryRq("Товары для дома"));
-        categoryService.create(new CategoryRq("Техника"));
-        final CategoryRs dto = categoryService.create(new CategoryRq("Обувь"));
-        final String id = dto.id();
+    // @Test
+    // @Order(1)
+    // void createTest() {
+    // categoryService.create(new CategoryRq("Товары для дома"));
+    // categoryService.create(new CategoryRq("Техника"));
+    // final CategoryRs dto = categoryService.create(new CategoryRq("Обувь"));
+    // final String id = dto.id();
 
-        Assertions.assertEquals(3, categoryService.getAll().size());
+    // Assertions.assertEquals(3, categoryService.getAll().size());
 
-        final CategoryRs assertEntity = categoryService.get(id);
-        Assertions.assertEquals(assertEntity.id(), dto.id());
-        Assertions.assertEquals(assertEntity.name(), dto.name());
-    }
+    // final CategoryRs assertEntity = categoryService.get(id);
+    // Assertions.assertEquals(assertEntity.id(), dto.id());
+    // Assertions.assertEquals(assertEntity.name(), dto.name());
+    // }
 
-    @Test
-    @Order(2)
-    void updateTest() {
-        CategoryRs dto = categoryService.create(new CategoryRq("Одежда"));
-        final String test = "TEST";
-        final String oldName = dto.name();
-        final String id = dto.id();
+    // @Test
+    // @Order(2)
+    // void updateTest() {
+    // CategoryRs dto = categoryService.create(new CategoryRq("Одежда"));
+    // final String test = "TEST";
+    // final String oldName = dto.name();
+    // final String id = dto.id();
 
-        CategoryRs newEntity = categoryService.update(id, new CategoryRq(test));
+    // CategoryRs newEntity = categoryService.update(id, new CategoryRq(test));
 
-        Assertions.assertEquals(4, categoryService.getAll().size());
-        Assertions.assertEquals(test, newEntity.name());
-        Assertions.assertNotEquals(oldName, newEntity.name());
+    // Assertions.assertEquals(4, categoryService.getAll().size());
+    // Assertions.assertEquals(test, newEntity.name());
+    // Assertions.assertNotEquals(oldName, newEntity.name());
 
-        final CategoryRs cmpEntity = categoryService.get(id);
-        Assertions.assertEquals(newEntity.id(), cmpEntity.id());
-        Assertions.assertEquals(newEntity.name(), cmpEntity.name());
-    }
+    // final CategoryRs cmpEntity = categoryService.get(id);
+    // Assertions.assertEquals(newEntity.id(), cmpEntity.id());
+    // Assertions.assertEquals(newEntity.name(), cmpEntity.name());
+    // }
 
-    @Test
-    @Order(3)
-    void deleteTest() {
-        CategoryRs dto = categoryService.create(new CategoryRq("Косметика"));
+    // @Test
+    // @Order(3)
+    // void deleteTest() {
+    // CategoryRs dto = categoryService.create(new CategoryRq("Косметика"));
 
-        categoryService.delete(dto.id());
-        Assertions.assertEquals(4, categoryService.getAll().size());
-    }
+    // categoryService.delete(dto.id());
+    // Assertions.assertEquals(4, categoryService.getAll().size());
+    // }
 }

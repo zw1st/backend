@@ -39,6 +39,9 @@ ext {
     mockitoVersion = "5.19.0"
     postgresVersion = "42.7.4"
     liquibaseVersion = "4.33.0"
+    thymeleafLayoutVersion = "3.4.0"
+    bootstrapVersion = "5.3.3"
+    bootstrapIconsVersion = "1.11.3"
 
 
     springProfiles = []
@@ -66,7 +69,6 @@ if (springProfiles.contains("dev")) {
     apply from: "build.migrations.gradle"
 }
 
-
 dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.springframework.boot:spring-boot-starter-validation"
@@ -80,6 +82,16 @@ dependencies {
     } else {
         runtimeOnly "com.h2database:h2:${h2Version}"
         runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+    }
+
+    if (!springProfiles.contains("front")) {
+        implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
+        implementation "nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:${thymeleafLayoutVersion}"
+        developmentOnly "org.springframework.boot:spring-boot-devtools"
+        runtimeOnly "org.webjars.npm:bootstrap:${bootstrapVersion}"
+        runtimeOnly "org.webjars.npm:bootstrap-icons:${bootstrapIconsVersion}"
+    } else {
+        implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
     }
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
@@ -117,6 +129,13 @@ processResources {
     filesMatching("**/application.yml") {
         filter { line ->
             line.replace("active: dev", "active: ${currentProfiles}")
+        }
+    }
+    if (springProfiles.contains("front")) {
+        doLast{
+            def buildDir = project.buildDir
+            delete "$buildDir/resources/main/public"
+            delete "$buildDir/resources/main/templates"
         }
     }
 }

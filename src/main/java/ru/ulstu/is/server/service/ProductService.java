@@ -92,9 +92,4 @@ public class ProductService {
         productRepository.delete(entity);
         return ProductRs.from(entity);
     }
-
-    @Transactional(readOnly = true)
-    public List<BrandStatsProjection> getStatistics() {
-        return productRepository.getBrandStatistics();
-    }
 }

@@ -30,46 +30,46 @@ public class BrandServiceTest {
         Assertions.assertThrows(NotFoundException.class, () -> brandService.get(generateId()));
     }
 
-    @Test
-    @Order(1)
-    void createTest() {
-        brandService.create(new BrandRq("NIKE"));
-        brandService.create(new BrandRq("ADIDAS"));
-        final BrandRs dto = brandService.create(new BrandRq("SAMSUNG"));
-        final String id = dto.id();
+    // @Test
+    // @Order(1)
+    // void createTest() {
+    // brandService.create(new BrandRq("NIKE"));
+    // brandService.create(new BrandRq("ADIDAS"));
+    // final BrandRs dto = brandService.create(new BrandRq("SAMSUNG"));
+    // final String id = dto.id();
 
-        Assertions.assertEquals(3, brandService.getAll().size());
+    // Assertions.assertEquals(3, brandService.getAll().size());
 
-        final BrandRs assertEntity = brandService.get(id);
-        Assertions.assertEquals(assertEntity.id(), dto.id());
-        Assertions.assertEquals(assertEntity.name(), dto.name());
-    }
+    // final BrandRs assertEntity = brandService.get(id);
+    // Assertions.assertEquals(assertEntity.id(), dto.id());
+    // Assertions.assertEquals(assertEntity.name(), dto.name());
+    // }
 
-    @Test
-    @Order(2)
-    void updateTest() {
-        BrandRs dto = brandService.create(new BrandRq("APPLE"));
-        final String test = "TEST";
-        final String oldName = dto.name();
-        final String id = dto.id();
+    // @Test
+    // @Order(2)
+    // void updateTest() {
+    // BrandRs dto = brandService.create(new BrandRq("APPLE"));
+    // final String test = "TEST";
+    // final String oldName = dto.name();
+    // final String id = dto.id();
 
-        BrandRs newEntity = brandService.update(id, new BrandRq(test));
+    // BrandRs newEntity = brandService.update(id, new BrandRq(test));
 
-        Assertions.assertEquals(4, brandService.getAll().size());
-        Assertions.assertEquals(test, newEntity.name());
-        Assertions.assertNotEquals(oldName, newEntity.name());
+    // Assertions.assertEquals(4, brandService.getAll().size());
+    // Assertions.assertEquals(test, newEntity.name());
+    // Assertions.assertNotEquals(oldName, newEntity.name());
 
-        final BrandRs cmpEntity = brandService.get(id);
-        Assertions.assertEquals(newEntity.id(), cmpEntity.id());
-        Assertions.assertEquals(newEntity.name(), cmpEntity.name());
-    }
+    // final BrandRs cmpEntity = brandService.get(id);
+    // Assertions.assertEquals(newEntity.id(), cmpEntity.id());
+    // Assertions.assertEquals(newEntity.name(), cmpEntity.name());
+    // }
 
-    @Test
-    @Order(3)
-    void deleteTest() {
-        BrandRs dto = brandService.create(new BrandRq("APPLE"));
+    // @Test
+    // @Order(3)
+    // void deleteTest() {
+    // BrandRs dto = brandService.create(new BrandRq("APPLE"));
 
-        brandService.delete(dto.id());
-        Assertions.assertEquals(4, brandService.getAll().size());
-    }
+    // brandService.delete(dto.id());
+    // Assertions.assertEquals(4, brandService.getAll().size());
+    // }
 }

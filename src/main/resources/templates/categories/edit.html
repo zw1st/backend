@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html
+    lang="ru"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/default}"
+>
+    <head>
+        <title
+            th:text="${category?.name != null && category.name != ''} ? 'Редактирование категории' : 'Создание категории'"
+        >
+            Создание категории
+        </title>
+    </head>
+
+    <body>
+        <!-- Контент -->
+        <div layout:fragment="content">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                <span th:if="${category?.name != null && category.name != ''}">
+                                    Редактирование категории
+                                </span>
+                                <span th:unless="${category?.name != null && category.name != ''}">
+                                    Создание новой категории
+                                </span>
+                            </h4>
+                        </div>
+
+                        <div class="card-body">
+                            <form th:action="@{/categories/edit}" th:object="${category}" method="post">
+                                <!-- Скрытое поле для page -->
+                                <input type="hidden" name="page" th:value="${page}" />
+
+                                <!-- Поле Name -->
+                                <div class="mb-3">
+                                    <label for="name" class="form-label fw-bold">
+                                        <i class="bi bi-grid me-1"></i>
+                                        Название категории *
+                                    </label>
+                                    <input
+                                        type="text"
+                                        class="form-control form-control-lg"
+                                        th:classappend="${#fields.hasErrors('name') ? 'is-invalid' : ''}"
+                                        id="name"
+                                        name="name"
+                                        th:field="*{name}"
+                                        placeholder="Введите название категории"
+                                        required
+                                        autofocus
+                                    />
+
+                                    <!-- Ошибки валидации -->
+                                    <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">
+                                        <i class="bi bi-exclamation-triangle me-1"></i>
+                                        <span th:each="err : ${#fields.errors('name')}" th:text="${err}"></span>
+                                    </div>
+
+                                    <div class="form-text">Название должно быть уникальным и непустым</div>
+                                </div>
+
+                                <!-- Кнопки -->
+                                <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                                    <a th:href="@{/categories(page=${page})}" class="btn btn-outline-secondary">
+                                        <i class="bi bi-arrow-left me-1"></i>
+                                        Назад к списку
+                                    </a>
+                                    <button type="submit" class="btn btn-success px-4">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Сохранить
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

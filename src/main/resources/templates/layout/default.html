@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html
+    lang="ru"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    th:attr="data-bs-theme=${@themePreferences.theme}"
+>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title layout:title-pattern="$CONTENT_TITLE - Магазин">Магазин</title>
+
+        <!-- Bootstrap через CDN (проще) -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
+
+        <!-- Page-specific CSS -->
+        <th:block layout:fragment="css"></th:block>
+    </head>
+
+    <body class="d-flex flex-column min-vh-100" style="background-color: #f8f9fa">
+        <!-- HEADER -->
+        <header class="bg-primary py-2">
+            <div class="container d-flex justify-content-between align-items-center">
+                <!-- Логотип и название -->
+                <div class="d-flex align-items-center">
+                    <a href="http://localhost:5173" class="text-decoration-none text-white">
+                        <i class="bi bi-shop fs-3 me-2"></i>
+                        <span class="fs-4 fw-bold">Магазин</span>
+                    </a>
+
+                    <form th:action="@{/brands}" method="get" class="d-flex me-3">
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control form-control-sm"
+                            placeholder="Поиск брендов..."
+                            style="width: 200px"
+                        />
+                        <button type="submit" class="btn btn-sm btn-outline-light ms-2">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Навигация -->
+                <nav class="nav">
+                    <a class="nav-link text-white" href="http://localhost:5173">
+                        <i class="bi bi-house-door me-1"></i>
+                        Главная (React)
+                    </a>
+
+                    <a class="nav-link text-white" th:href="@{/brands}">
+                        <i class="bi bi-tags me-1"></i>
+                        Бренды
+                    </a>
+
+                    <a class="nav-link text-white" th:href="@{/categories}">
+                        <i class="bi bi-grid me-1"></i>
+                        Категории
+                    </a>
+                </nav>
+
+                <form th:action="@{/toggle-theme}" method="post">
+                    <button type="submit" class="btn btn-outline-light btn-sm">
+                        <i class="bi" th:classappend="${@themePreferences.theme == 'dark'} ? 'bi-sun' : 'bi-moon'"></i>
+                        <span th:text="${@themePreferences.theme == 'dark'} ? 'Светлая' : 'Тёмная'"></span>
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-grow-1 py-4">
+            <div class="container">
+                <!-- Flash сообщения -->
+                <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <span th:text="${success}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <!-- Контент страницы будет здесь -->
+                <section layout:fragment="content"></section>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="mt-auto bg-dark text-white text-center py-3">
+            Лабораторная работа © [[${#dates.year(#dates.createNow())}]]
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Page-specific JS -->
+        <th:block layout:fragment="js"></th:block>
+    </body>
+</html>

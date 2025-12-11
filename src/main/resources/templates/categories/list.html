@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html
+    lang="ru"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/default}"
+>
+    <head>
+        <title>Список категорий</title>
+
+        <th:block layout:fragment="css">
+            <style>
+                .table-hover tbody tr:hover {
+                    background-color: rgba(40, 167, 69, 0.1); /* Зеленый оттенок для категорий */
+                }
+            </style>
+        </th:block>
+    </head>
+
+    <body>
+        <!-- Контент -->
+        <div layout:fragment="content">
+            <!-- Заголовок и кнопка создания -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="text-success">
+                    <i class="bi bi-grid me-2"></i>
+                    Список категорий
+                </h1>
+                <a th:href="@{/categories/edit(page=${page})}" class="btn btn-success">
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Добавить категорию
+                </a>
+
+                <a th:href="@{/categories/stats}" class="btn btn-info me-2">
+                    <i class="bi bi-bar-chart me-1"></i>
+                    Статистика
+                </a>
+            </div>
+
+            <!-- Таблица категорий -->
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th style="width: 30%">ID</th>
+                                    <th>Название категории</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="category : ${categories.items}" th:object="${category}">
+                                    <td class="fw-bold text-muted" th:text="*{id}"></td>
+                                    <td>
+                                        <span class="fs-5" th:text="*{name}"></span>
+                                    </td>
+                                </tr>
+
+                                <!-- Сообщение если список пуст -->
+                                <tr th:if="${categories.itemsCount == 0}">
+                                    <td colspan="2" class="text-center py-5">
+                                        <div class="text-muted">
+                                            <i class="bi bi-inbox fs-1"></i>
+                                            <p class="mt-2">Категории не найдены</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пагинация -->
+            <div th:if="${categories.totalPages > 1}" class="mt-4">
+                <nav aria-label="Навигация по страницам">
+                    <ul class="pagination justify-content-center">
+                        <!-- Кнопка "Предыдущая" -->
+                        <li class="page-item" th:classappend="${categories.hasPrevious ? '' : 'disabled'}">
+                            <a
+                                class="page-link"
+                                th:href="@{/categories(page=${page - 1})}"
+                                th:if="${categories.hasPrevious}"
+                                aria-label="Предыдущая"
+                            >
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                            <span class="page-link" th:unless="${categories.hasPrevious}">
+                                <i class="bi bi-chevron-left"></i>
+                            </span>
+                        </li>
+
+                        <!-- Номера страниц -->
+                        <li
+                            th:each="p : ${#numbers.sequence(1, categories.totalPages)}"
+                            class="page-item"
+                            th:classappend="${p == page ? 'active' : ''}"
+                        >
+                            <a class="page-link" th:href="@{/categories(page=${p})}" th:text="${p}"></a>
+                        </li>
+
+                        <!-- Кнопка "Следующая" -->
+                        <li class="page-item" th:classappend="${categories.hasNext ? '' : 'disabled'}">
+                            <a
+                                class="page-link"
+                                th:href="@{/categories(page=${page + 1})}"
+                                th:if="${categories.hasNext}"
+                                aria-label="Следующая"
+                            >
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                            <span class="page-link" th:unless="${categories.hasNext}">
+                                <i class="bi bi-chevron-right"></i>
+                            </span>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Информация о странице -->
+                <div class="text-center text-muted mt-2">
+                    Страница <span class="fw-bold" th:text="${page}"></span> из
+                    <span th:text="${categories.totalPages}"></span> • Всего категорий:
+                    <span class="fw-bold" th:text="${categories.totalItems}"></span>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
