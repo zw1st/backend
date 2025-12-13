@@ -1,14 +1,15 @@
 # application-front.yml
 spring:
-  web:
-    cors:
-      allowed-origins: "http://localhost:3000"
-      allowed-methods: "GET,POST,PUT,DELETE"
-      allowed-headers: "*"
+    web:
+        cors:
+            allowed-origins: "http://localhost:5173"
+            allowed-methods: "GET,POST,PUT,DELETE"
+            allowed-headers: "*"
+            allow-credentials: true
 
 server:
-  port: 8081
+    port: 8080
 
 frontend:
-  url: "http://localhost:3000"
-  api-base: "/api/1.0"
+    url: "http://localhost:5173"
+    api-base: "/api/1.0"

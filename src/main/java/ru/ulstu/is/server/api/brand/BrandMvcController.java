@@ -23,7 +23,7 @@ import ru.ulstu.is.server.service.BrandService;
 
 @Controller
 @RequestMapping("/brands")
-@SessionAttributes(BrandMvcController.ATR_SEARCH_HISTORY) // ← СЕССИОННАЯ ПЕРЕМЕННАЯ
+@SessionAttributes(BrandMvcController.ATR_SEARCH_HISTORY)
 public class BrandMvcController {
     private static final String VIEW = "brands/list";
     private static final String VIEW_EDIT = "brands/edit";
@@ -44,10 +44,9 @@ public class BrandMvcController {
 
     @ModelAttribute(ATR_SEARCH_HISTORY)
     public List<String> brandSearchHistory() {
-        return new ArrayList<>(); // Пустой список по умолчанию
+        return new ArrayList<>();
     }
 
-    // 1. GET /brands - список брендов с пагинацией
     @GetMapping
     public String getAll(
             @RequestParam(defaultValue = "1") int page,
@@ -71,15 +70,11 @@ public class BrandMvcController {
         model.addAttribute(ATR_BRANDS, brands);
         model.addAttribute(ATR_PAGE, page);
 
-        // История уже в модели через @ModelAttribute
-
         return VIEW;
     }
 
-    // 2. GET /brands/edit - форма создания нового бренда
     @GetMapping(value = { "/edit", "/edit/" })
     public String create(@RequestParam(defaultValue = "1") int page, Model model) {
-        // Пустой BrandRq для формы
         final BrandRq brand = new BrandRq("");
 
         model.addAttribute(ATR_BRAND, brand);
@@ -88,7 +83,6 @@ public class BrandMvcController {
         return VIEW_EDIT;
     }
 
-    // 3. POST /brands/edit - обработка создания бренда
     @PostMapping(value = { "/edit", "/edit/" })
     public String create(
             @RequestParam(defaultValue = "1") int page,

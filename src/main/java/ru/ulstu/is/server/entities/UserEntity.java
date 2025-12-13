@@ -2,19 +2,23 @@ package ru.ulstu.is.server.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "users")
 public class UserEntity extends BaseEntity {
 
-    @NotBlank
+    @Column(nullable = false, unique = true, length = 20)
     private String login;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 60)
     private String password;
+
+    @Enumerated(EnumType.STRING)
+    private UserRole role;
 
     @OneToOne
     private CartEntity cart;
@@ -23,6 +27,7 @@ public class UserEntity extends BaseEntity {
         this.login = login;
         this.password = password;
         this.cart = cart;
+        this.role = UserRole.USER;
     }
 
     public UserEntity() {
@@ -52,4 +57,13 @@ public class UserEntity extends BaseEntity {
     public void setCart(CartEntity cart) {
         this.cart = cart;
     }
+
+    public UserRole getRole() {
+        return role;
+    }
+
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
+
 }

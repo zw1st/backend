@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/default}">
+    <head>
+        <title>Вход</title>
+    </head>
+
+    <body>
+        <main layout:fragment="content">
+            <div class="row justify-content-center">
+                <form action="#" th:action="@{/signup}" th:object="${user}" method="post" class="col col-md-6">
+                    <div class="mb-3" th:with="hasError=${#fields.hasErrors('login')}">
+                        <label for="login" class="form-label">Имя пользователя</label>
+                        <input
+                            type="text"
+                            th:field="*{login}"
+                            id="login"
+                            class="form-control"
+                            th:classappend="${hasError ? 'is-invalid' : ''}"
+                        />
+                        <div th:if="${hasError}" th:errors="*{login}" class="invalid-feedback"></div>
+                    </div>
+                    <div class="mb-3" th:with="hasError=${#fields.hasErrors('password')}">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input
+                            type="password"
+                            th:field="*{password}"
+                            id="password"
+                            class="form-control"
+                            th:classappend="${hasError ? 'is-invalid' : ''}"
+                        />
+                        <div th:if="${hasError}" th:errors="*{password}" class="invalid-feedback"></div>
+                    </div>
+                    <div class="mb-3" th:with="hasError=${#fields.hasErrors('passwordConfirm')}">
+                        <label for="passwordConfirm" class="form-label">Пароль (подтверждение)</label>
+                        <input
+                            type="password"
+                            th:field="*{passwordConfirm}"
+                            id="passwordConfirm"
+                            class="form-control"
+                            th:classappend="${hasError ? 'is-invalid' : ''}"
+                        />
+                        <div th:if="${hasError}" th:errors="*{passwordConfirm}" class="invalid-feedback"></div>
+                    </div>
+                    <div class="mb-3 d-flex flex-row">
+                        <button class="btn btn-primary me-2" type="submit">Регистрация</button>
+                        <a class="btn btn-secondary" href="/">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </body>
+</html>

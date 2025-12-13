@@ -1,7 +1,12 @@
 package ru.ulstu.is.server.service;
 
-import java.util.List;
+import java.util.Objects;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,19 +14,26 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.ulstu.is.server.api.cart.CartRs;
 import ru.ulstu.is.server.api.user.UserRq;
 import ru.ulstu.is.server.api.user.UserRs;
+import ru.ulstu.is.server.api.user.UserUpdateRq;
 import ru.ulstu.is.server.entities.CartEntity;
 import ru.ulstu.is.server.entities.UserEntity;
+import ru.ulstu.is.server.error.AlreadyExistsException;
 import ru.ulstu.is.server.error.NotFoundException;
+import ru.ulstu.is.server.error.PasswordConfirmationException;
+import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.repositories.UserRepository;
+import ru.ulstu.is.server.security.UserPrincipal;
 
 @Service
-public class UserService {
+public class UserService implements UserDetailsService {
     private final UserRepository userRepository;
     private final CartService cartService;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, CartService cartService) {
+    public UserService(UserRepository userRepository, CartService cartService, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.cartService = cartService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -29,21 +41,32 @@ public class UserService {
         return userRepository.findById(id).orElseThrow(() -> new NotFoundException(UserEntity.class, id));
     }
 
-    @Transactional(readOnly = true)
-    public List<UserRs> getAll() {
-        return UserRs.fromList(userRepository.findAll());
+    @Transactional(propagation = Propagation.MANDATORY)
+    public UserEntity getEntityByLogin(String login) {
+        return userRepository.findByLoginIgnoreCase(login)
+                .orElseThrow(() -> new NotFoundException(UserEntity.class, "login", login));
     }
 
     @Transactional(readOnly = true)
-    public UserRs get(String id) {
-        return UserRs.from(getEntity(id));
+    public PageRs<UserRs> getAll(Pageable pageable) {
+        return PageRs.from(userRepository.findAll(pageable), UserRs::from);
+    }
+
+    @Transactional(readOnly = true)
+    public UserRs get(String login) {
+        final UserEntity entity = getEntityByLogin(login);
+        return UserRs.from(entity);
     }
 
     @Transactional
     public UserRs create(UserRq dto) {
-        // при создании пользователя корзина создается
-
-        UserEntity entity = new UserEntity(dto.login(), dto.password(), null);
+        if (userRepository.findByLoginIgnoreCase(dto.login()).isPresent()) {
+            throw new AlreadyExistsException(UserEntity.class, dto.login());
+        }
+        if (!Objects.equals(dto.password(), dto.passwordConfirm())) {
+            throw new PasswordConfirmationException();
+        }
+        UserEntity entity = new UserEntity(dto.login(), passwordEncoder.encode(dto.password()), null);
         entity = userRepository.save(entity);
 
         final CartRs cart = cartService.create();
@@ -53,24 +76,38 @@ public class UserService {
         return UserRs.from(entity);
     }
 
-    // update не поддерживается
-    // //корзина намертво привязывается к пользователю
-    // @Transactional
-    // public UserRs update(String id, UserRq dto) {
-    // UserEntity entity = getEntity(id);
-    // entity.setLogin(dto.login());
-    // entity.setPassword(dto.password());
-    // entity = userRepository.save(entity);
-    // return UserRs.from(entity);
-    // }
+    @Transactional
+    public UserRs update(String login, UserUpdateRq dto) {
+        UserEntity entity = getEntityByLogin(login);
+        if (passwordEncoder.matches(dto.oldPassword(), entity.getPassword())) {
+            throw new IllegalArgumentException("Old password is incorrect");
+        }
+        if (Objects.equals(dto.newPassword(), dto.newPasswordConfirm())) {
+            throw new PasswordConfirmationException();
+        }
+        entity.setPassword(passwordEncoder.encode(dto.newPassword()));
+        entity = userRepository.save(entity);
+        return UserRs.from(entity);
+    }
 
     @Transactional
-    public UserRs delete(String id) {
-        final UserEntity entity = getEntity(id);
-
+    public UserRs delete(String login, String password) {
+        final UserEntity entity = getEntityByLogin(login);
+        if (passwordEncoder.matches(password, entity.getPassword())) {
+            throw new IllegalArgumentException("Password is incorrect");
+        }
         userRepository.delete(entity);
-        cartService.safeDelete(entity.getCart().getId());
-
         return UserRs.from(entity);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        try {
+            final UserEntity existsUser = getEntityByLogin(username);
+            return new UserPrincipal(existsUser);
+        } catch (NotFoundException e) {
+            throw new UsernameNotFoundException(e.getMessage());
+        }
     }
 }

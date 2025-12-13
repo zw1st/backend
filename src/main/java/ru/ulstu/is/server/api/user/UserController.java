@@ -1,9 +1,9 @@
 package ru.ulstu.is.server.api.user;
 
 import ru.ulstu.is.server.configuration.Constants;
+import ru.ulstu.is.server.pagable.PageHelper;
+import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.service.UserService;
-
-import java.util.List;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,9 +12,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 @RestController
 @RequestMapping(Constants.API_URL + UserController.URL)
@@ -26,29 +29,30 @@ public class UserController {
         this.userService = userService;
     }
 
-    @GetMapping()
-    public List<UserRs> getAll() {
-        return userService.getAll();
+    @GetMapping
+    public PageRs<UserRs> getAll(
+            @RequestParam(defaultValue = "1") @Min(1) int page,
+            @RequestParam(defaultValue = "10") @Min(1) int size) {
+        return userService.getAll(PageHelper.toPageable(page, size));
     }
 
-    @GetMapping("/{id}")
-    public UserRs get(@PathVariable String id) {
-        return userService.get(id);
+    @GetMapping("/{login}")
+    public UserRs get(@PathVariable @NotBlank String login) {
+        return userService.get(login);
     }
 
-    @PostMapping()
-    public UserRs create(@RequestBody @Valid UserRq entity) {
-        return userService.create(entity);
+    @PostMapping
+    public UserRs create(@RequestBody @Valid UserRq dto) {
+        return userService.create(dto);
     }
 
-    // @PutMapping("/{id}")
-    // public UserRs update(@PathVariable String id, @RequestBody @Valid UserRq
-    // entity) {
-    // return userService.update(id, entity);
-    // }
+    @PutMapping("/{login}")
+    public UserRs update(@PathVariable @NotBlank String login, @RequestBody @Valid UserUpdateRq dto) {
+        return userService.update(login, dto);
+    }
 
-    @DeleteMapping("/{id}")
-    public UserRs delete(@PathVariable String id) {
-        return userService.delete(id);
+    @DeleteMapping("/{login}")
+    public UserRs delete(@PathVariable @NotBlank String login, @RequestParam @NotBlank String password) {
+        return userService.delete(login, password);
     }
 }

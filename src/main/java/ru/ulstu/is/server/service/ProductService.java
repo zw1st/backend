@@ -1,7 +1,5 @@
 package ru.ulstu.is.server.service;
 
-import java.util.List;
-
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -12,7 +10,6 @@ import ru.ulstu.is.server.api.product.ProductRs;
 import ru.ulstu.is.server.entities.BrandEntity;
 import ru.ulstu.is.server.entities.CategoryEntity;
 import ru.ulstu.is.server.entities.ProductEntity;
-import ru.ulstu.is.server.entities.projections.BrandStatsProjection;
 import ru.ulstu.is.server.error.NotFoundException;
 import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.repositories.ProductRepository;

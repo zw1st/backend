@@ -42,6 +42,8 @@ ext {
     thymeleafLayoutVersion = "3.4.0"
     bootstrapVersion = "5.3.3"
     bootstrapIconsVersion = "1.11.3"
+    jjwtVersion = "0.13.0"
+
 
 
     springProfiles = []
@@ -90,9 +92,14 @@ dependencies {
         developmentOnly "org.springframework.boot:spring-boot-devtools"
         runtimeOnly "org.webjars.npm:bootstrap:${bootstrapVersion}"
         runtimeOnly "org.webjars.npm:bootstrap-icons:${bootstrapIconsVersion}"
+
+        implementation "org.thymeleaf.extras:thymeleaf-extras-springsecurity6"
     } else {
         implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
     }
+
+    implementation "org.springframework.boot:spring-boot-starter-security"
+    implementation "org.springframework.boot:spring-boot-starter-aop"
 
     testImplementation "org.springframework.boot:spring-boot-starter-test"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"

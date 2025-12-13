@@ -9,10 +9,13 @@ import ru.ulstu.is.server.entities.UserEntity;
 public record UserRs(
         String id,
         String login,
+        String role,
         String password,
         CartRs cart) {
+
     public static UserRs from(UserEntity entity) {
-        return new UserRs(entity.getId(), entity.getLogin(), entity.getPassword(), CartRs.fromCart(entity.getCart()));
+        return new UserRs(entity.getId(), entity.getLogin(), entity.getRole().name(), entity.getPassword(),
+                CartRs.fromCart(entity.getCart()));
     }
 
     public static List<UserRs> fromList(Iterable<UserEntity> entities) {

@@ -92,7 +92,6 @@ public class CategoryMvcController {
     public String getStatistics(Model model) {
         List<CategoryStatsProjection> statistics = categoryService.getStatistics();
 
-        // Рассчитаем общую статистику
         long totalProducts = statistics.stream()
                 .mapToLong(
                         CategoryStatsProjection::getProductCount)

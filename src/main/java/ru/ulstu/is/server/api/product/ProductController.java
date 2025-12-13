@@ -1,7 +1,5 @@
 package ru.ulstu.is.server.api.product;
 
-import java.util.List;
-
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import ru.ulstu.is.server.configuration.Constants;
-import ru.ulstu.is.server.entities.projections.BrandStatsProjection;
 import ru.ulstu.is.server.pagable.PageHelper;
 import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.service.ProductService;

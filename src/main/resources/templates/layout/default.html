@@ -68,10 +68,15 @@
                         <span th:text="${@themePreferences.theme == 'dark'} ? 'Светлая' : 'Тёмная'"></span>
                     </button>
                 </form>
+
+                <form th:if="${not @environment.acceptsProfiles('nopass')}" th:action="@{/logout}" method="post">
+                    <button type="submit" class="nav-link" onclick="return confirm('Вы уверены?')">
+                        Выход ([[${userName}]])
+                    </button>
+                </form>
             </div>
         </header>
 
-        <!-- MAIN CONTENT -->
         <main class="flex-grow-1 py-4">
             <div class="container">
                 <!-- Flash сообщения -->
