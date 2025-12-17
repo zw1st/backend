@@ -29,9 +29,13 @@ public class ProductController {
 
     @GetMapping()
     public PageRs<ProductRs> getAll(
+            @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "6") @Min(1) int size) {
-        return productService.getAll(PageHelper.toPageable(page, size));
+        if (search == null || search.trim().isEmpty()) {
+            return productService.getAll(PageHelper.toPageable(page, size));
+        }
+        return productService.search(search, PageHelper.toPageable(page, size));
     }
 
     @GetMapping("/{id}")

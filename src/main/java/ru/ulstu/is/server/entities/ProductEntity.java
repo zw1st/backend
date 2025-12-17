@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Min;
 @Table(name = "products")
 public class ProductEntity extends BaseEntity {
 
-    @Column(nullable = false)
+    @Column(nullable = false, name = "name")
     private String name;
 
     @Column(nullable = false)

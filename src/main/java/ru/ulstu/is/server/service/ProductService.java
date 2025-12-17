@@ -38,6 +38,11 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
+    public PageRs<ProductRs> search(String query, Pageable pageable) {
+        return PageRs.from(productRepository.findByNameContainingIgnoreCase(query, pageable), ProductRs::from);
+    }
+
+    @Transactional(readOnly = true)
     public ProductRs get(String id) {
         return ProductRs.from(getEntity(id));
     }

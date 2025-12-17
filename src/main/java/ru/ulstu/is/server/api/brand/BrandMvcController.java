@@ -99,7 +99,7 @@ public class BrandMvcController {
         }
 
         // Создаем бренд через существующий сервис
-        final BrandRs brand = brandService.create(dto);
+        brandService.create(dto);
 
         redirectAttributes.addAttribute(ATR_PAGE, page);
         redirectAttributes.addFlashAttribute("successSave", true);
