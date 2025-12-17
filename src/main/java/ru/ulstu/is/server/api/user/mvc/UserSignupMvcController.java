@@ -15,7 +15,8 @@ import ru.ulstu.is.server.error.AlreadyExistsException;
 import ru.ulstu.is.server.error.PasswordConfirmationException;
 import ru.ulstu.is.server.service.UserService;
 
-@Profile("!front")
+//@Profile("!front")
+@Profile("mvc")
 @Controller
 @RequestMapping("/" + UserSignupMvcController.VIEW)
 public class UserSignupMvcController {

@@ -9,7 +9,7 @@ import org.springframework.security.config.annotation.web.configurers.HeadersCon
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfigurationSource;
 
-@Profile("nopass || front")
+@Profile("nopass")
 @Configuration
 public class SecurityDevConfiguration {
 

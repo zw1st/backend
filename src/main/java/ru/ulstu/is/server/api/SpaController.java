@@ -8,7 +8,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Profile("front")
 @Controller
 public class SpaController {
-    @GetMapping(value = "/{path:^(?!api|assets|images|swagger-ui|.*\\.[a-zA-Z0-9]{2,10}).*}/**")
+    @GetMapping("/")
+    public String redirectToApp() {
+        return "redirect:/app";
+    }
+
+    @GetMapping({ "/app", "/app/", "/app/{path:^(?!images$|assets$|icon.svg$).*$}/**" })
     public String forwardToIndex(@PathVariable(required = false) String path) {
         return "forward:/index.html";
     }

@@ -66,14 +66,13 @@ public class UserService implements UserDetailsService {
         if (!Objects.equals(dto.password(), dto.passwordConfirm())) {
             throw new PasswordConfirmationException();
         }
-        UserEntity entity = new UserEntity(dto.login(), passwordEncoder.encode(dto.password()), null);
-        entity = userRepository.save(entity);
-
-        final CartRs cart = cartService.create();
+        UserEntity userEntity = new UserEntity(dto.login(), passwordEncoder.encode(dto.password()), null);
+        userEntity = userRepository.save(userEntity);
+        final CartRs cart = cartService.create(userEntity.getId());
         final CartEntity cartEntity = cartService.getEntity(cart.id());
-        entity.setCart(cartEntity);
-
-        return UserRs.from(entity);
+        userEntity.setCart(cartEntity);
+        userEntity = userRepository.save(userEntity);
+        return UserRs.from(userEntity);
     }
 
     @Transactional
@@ -96,6 +95,7 @@ public class UserService implements UserDetailsService {
         if (passwordEncoder.matches(password, entity.getPassword())) {
             throw new IllegalArgumentException("Password is incorrect");
         }
+        cartService.safeDelete(entity.getCart().getId());
         userRepository.delete(entity);
         return UserRs.from(entity);
     }

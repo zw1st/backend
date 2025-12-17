@@ -3,19 +3,16 @@ package ru.ulstu.is.server.api.user;
 import java.util.List;
 import java.util.stream.StreamSupport;
 
-import ru.ulstu.is.server.api.cart.CartRs;
 import ru.ulstu.is.server.entities.UserEntity;
 
 public record UserRs(
         String id,
         String login,
         String role,
-        String password,
-        CartRs cart) {
+        String cartId) {
 
     public static UserRs from(UserEntity entity) {
-        return new UserRs(entity.getId(), entity.getLogin(), entity.getRole().name(), entity.getPassword(),
-                CartRs.fromCart(entity.getCart()));
+        return new UserRs(entity.getId(), entity.getLogin(), entity.getRole().name(), entity.getCart().getId());
     }
 
     public static List<UserRs> fromList(Iterable<UserEntity> entities) {

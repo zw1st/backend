@@ -13,6 +13,7 @@ import ru.ulstu.is.server.api.cartItem.CartItemRs;
 import ru.ulstu.is.server.entities.CartEntity;
 import ru.ulstu.is.server.entities.CartItemEntity;
 import ru.ulstu.is.server.entities.ProductEntity;
+import ru.ulstu.is.server.entities.UserEntity;
 import ru.ulstu.is.server.error.NotFoundException;
 import ru.ulstu.is.server.repositories.CartItemRepository;
 import ru.ulstu.is.server.repositories.CartRepository;
@@ -48,8 +49,9 @@ public class CartService {
     }
 
     @Transactional
-    public CartRs create() {
+    public CartRs create(String userId) {
         CartEntity entity = new CartEntity();
+        entity.setUserId(userId);
         entity = cartRepository.save(entity);
         return CartRs.fromCart(entity);
     }

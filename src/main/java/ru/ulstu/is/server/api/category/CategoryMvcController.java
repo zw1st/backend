@@ -2,6 +2,7 @@ package ru.ulstu.is.server.api.category;
 
 import java.util.List;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,6 +19,7 @@ import ru.ulstu.is.server.pagable.PageHelper;
 import ru.ulstu.is.server.pagable.PageRs;
 import ru.ulstu.is.server.service.CategoryService;
 
+@Profile("mvc")
 @Controller
 @RequestMapping("/categories")
 public class CategoryMvcController {

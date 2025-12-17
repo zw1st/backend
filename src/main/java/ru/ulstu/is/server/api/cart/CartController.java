@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Min;
 import ru.ulstu.is.server.api.cartItem.CartItemRq;
 import ru.ulstu.is.server.api.cartItem.CartItemRs;
 import ru.ulstu.is.server.configuration.Constants;
-
+import ru.ulstu.is.server.entities.UserEntity;
 import ru.ulstu.is.server.service.CartService;
 
 @RestController
@@ -34,8 +34,8 @@ public class CartController {
     }
 
     @PostMapping()
-    public CartRs create() {
-        return cartService.create();
+    public CartRs create(String userId) {
+        return cartService.create(userId);
     }
 
     @PostMapping("/{cartId}/items")

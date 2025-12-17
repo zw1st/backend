@@ -15,6 +15,11 @@ public class UserPrincipal implements UserDetails {
     private final String password;
     private final Set<? extends GrantedAuthority> roles;
     private final boolean active;
+    private final String cartId;
+
+    public String getCartId() {
+        return cartId;
+    }
 
     private UserPrincipal(
             String id, String username, String password, Set<? extends GrantedAuthority> roles, boolean active) {
@@ -23,6 +28,7 @@ public class UserPrincipal implements UserDetails {
         this.password = password;
         this.roles = roles;
         this.active = active;
+        cartId = null;
     }
 
     public UserPrincipal(UserEntity user) {
@@ -31,6 +37,7 @@ public class UserPrincipal implements UserDetails {
         this.password = user.getPassword();
         this.roles = Set.of(user.getRole());
         this.active = true;
+        this.cartId = user.getCart().getId();
     }
 
     public static UserPrincipal anonymous() {
