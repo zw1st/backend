@@ -2,6 +2,8 @@ package ru.ulstu.is.server.repositories;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -18,4 +20,6 @@ public interface CategoryRepository extends JpaRepository<CategoryEntity, String
             "HAVING COUNT(p) > 0 " +
             "ORDER BY COUNT(p) DESC")
     List<CategoryStatsProjection> getCategoryStatistics();
+
+    Page<CategoryEntity> findByNameContainingIgnoreCase(String query, Pageable pageable);
 }

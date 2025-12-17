@@ -7,7 +7,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "categories")
 public class CategoryEntity extends BaseEntity {
-    @Column(nullable = false)
+    @Column(nullable = false, name = "name")
     private String name;
 
     public void setName(String name) {

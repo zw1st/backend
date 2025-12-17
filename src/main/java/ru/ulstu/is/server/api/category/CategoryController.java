@@ -32,9 +32,13 @@ public class CategoryController {
 
     @GetMapping()
     public PageRs<CategoryRs> getAll(
+            @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "6") @Min(1) int size) {
-        return categoryService.getAll(PageHelper.toPageable(page, size));
+        if (search == null || search.trim().isEmpty()) {
+            return categoryService.getAll(PageHelper.toPageable(page, size));
+        }
+        return categoryService.search(search, PageHelper.toPageable(page, size));
     }
 
     @GetMapping("/{id}")

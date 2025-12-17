@@ -32,22 +32,25 @@ public class BrandService {
                 .orElseThrow(() -> new NotFoundException(BrandEntity.class, id));
     }
 
+    // метод для mvc, можно в целом вырезать
     public PageRs<BrandRs> searchByName(String name, Pageable pageable) {
-        // Получаем все бренды
         Page<BrandEntity> allBrands = repository.findAll(pageable);
 
-        // Фильтруем по имени (регистронезависимо)
         List<BrandEntity> filtered = allBrands.getContent().stream()
                 .filter(brand -> brand.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
 
-        // Создаем новую страницу с отфильтрованными данными
         Page<BrandEntity> filteredPage = new PageImpl<>(
                 filtered,
                 pageable,
                 filtered.size());
 
         return PageRs.from(filteredPage, BrandRs::from);
+    }
+
+    @Transactional(readOnly = true)
+    public PageRs<BrandRs> search(String query, Pageable pageable) {
+        return PageRs.from(repository.findByNameContainingIgnoreCase(query, pageable), BrandRs::from);
     }
 
     @Transactional(readOnly = true)

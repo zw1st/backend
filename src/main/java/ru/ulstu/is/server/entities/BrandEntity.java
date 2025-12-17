@@ -13,7 +13,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "brands")
 public class BrandEntity extends BaseEntity {
-    @Column(nullable = false)
+    @Column(nullable = false, name = "name")
     private String name;
 
     @OneToMany(mappedBy = "brand", fetch = FetchType.LAZY, cascade = CascadeType.ALL)

@@ -35,6 +35,11 @@ public class CategoryService {
     }
 
     @Transactional(readOnly = true)
+    public PageRs<CategoryRs> search(String query, Pageable pageable) {
+        return PageRs.from(categoryRepository.findByNameContainingIgnoreCase(query, pageable), CategoryRs::from);
+    }
+
+    @Transactional(readOnly = true)
     public CategoryRs get(String id) {
         return CategoryRs.from(getEntity(id));
     }

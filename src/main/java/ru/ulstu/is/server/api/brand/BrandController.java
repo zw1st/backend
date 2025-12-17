@@ -32,9 +32,13 @@ public class BrandController {
 
     @GetMapping()
     public PageRs<BrandRs> getAll(
+            @RequestParam(required = false) String search,
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "6") @Min(1) int size) {
-        return brandService.getAll(PageHelper.toPageable(page, size));
+        if (search == null || search.trim().isEmpty()) {
+            return brandService.getAll(PageHelper.toPageable(page, size));
+        }
+        return brandService.search(search, PageHelper.toPageable(page, size));
     }
 
     @GetMapping("/{id}")
