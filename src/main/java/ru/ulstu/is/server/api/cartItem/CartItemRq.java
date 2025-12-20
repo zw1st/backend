@@ -5,6 +5,5 @@ import jakarta.validation.constraints.NotBlank;
 
 public record CartItemRq(
         @NotBlank() String productId,
-
         @Min(1) int quantity) {
 }

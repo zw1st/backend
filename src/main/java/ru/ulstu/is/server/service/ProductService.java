@@ -1,5 +1,7 @@
 package ru.ulstu.is.server.service;
 
+import java.util.List;
+
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -41,6 +43,24 @@ public class ProductService {
     public PageRs<ProductRs> search(String query, Pageable pageable) {
         return PageRs.from(productRepository.findByNameContainingIgnoreCase(query, pageable), ProductRs::from);
     }
+
+    @Transactional(readOnly = true)
+public PageRs<ProductRs> searchWithFilters(
+        String search,
+        Boolean inStock,
+        Integer minPrice,
+        Integer maxPrice,
+        List<String> brandIds,
+        List<String> categoryIds,
+        Pageable pageable) {
+    
+    return PageRs.from(
+        productRepository.searchWithFilters(
+            search, inStock, minPrice, maxPrice, brandIds, categoryIds, pageable
+        ),
+        ProductRs::from
+    );
+}
 
     @Transactional(readOnly = true)
     public ProductRs get(String id) {

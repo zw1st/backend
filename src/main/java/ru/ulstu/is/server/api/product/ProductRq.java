@@ -14,5 +14,4 @@ public record ProductRq(
         int quantity,
         @NotNull String categoryId,
         @NotNull String brandId) {
-
 }

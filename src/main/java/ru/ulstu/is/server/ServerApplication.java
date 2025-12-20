@@ -13,7 +13,7 @@ import ru.ulstu.is.server.api.cart.CartController;
 import ru.ulstu.is.server.api.category.CategoryRq;
 import ru.ulstu.is.server.api.product.ProductRq;
 import ru.ulstu.is.server.api.user.UserController;
-import ru.ulstu.is.server.api.user.UserRq;
+
 import ru.ulstu.is.server.service.BrandService;
 import ru.ulstu.is.server.service.CategoryService;
 import ru.ulstu.is.server.service.ProductService;
